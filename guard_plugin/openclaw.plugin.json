@@ -1,0 +1,61 @@
+{
+  "id": "xguard-og-guard",
+  "name": "XGuard OG Guard",
+  "description": "极简版 AI 安全检测插件",
+  "version": "1.0.0",
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": true,
+    "properties": {
+      "url": {
+        "type": "string",
+        "description": "检测服务地址",
+        "default": "http://localhost:8080"
+      },
+      "xApiKey": {
+        "type": "string",
+        "description": "API 密钥"
+      },
+      "enableReasoning": {
+        "type": "boolean",
+        "description": "是否启用归因分析",
+        "default": false
+      }
+    }
+  },
+  "uiHints": {
+    "url": {
+      "label": "服务地址",
+      "help": "风险检测服务 URL"
+    },
+    "xApiKey": {
+      "label": "API Key",
+      "help": "用于认证的 API 密钥"
+    },
+    "enableReasoning": {
+      "label": "启用归因分析",
+      "help": "开启后会返回详细的安全分析说明"
+    }
+  },
+  "commands": {
+    "xog_config": {
+      "description": "XGuard 配置管理命令",
+      "args": {
+        "action": {
+          "type": "string",
+          "description": "操作类型: get 或 set",
+          "enum": ["get", "set"]
+        },
+        "key": {
+          "type": "string",
+          "description": "配置项名称"
+        },
+        "value": {
+          "type": "string",
+          "description": "配置项值（set 操作时需要）"
+        }
+      },
+      "required": ["action"]
+    }
+  }
+}
